@@ -1,0 +1,10 @@
+# PlatformIO build output
+.pio/
+.vscode/
+
+# Your WiFi and MQTT logins (copy include/secrets.example.h to create it)
+include/secrets.h
+
+# Python
+__pycache__/
+*.pyc

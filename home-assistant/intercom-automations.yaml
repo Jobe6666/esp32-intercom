@@ -1,0 +1,59 @@
+# Home Assistant automations for the intercom screens.
+#
+# Add each one in Home Assistant: Settings > Automations & scenes >
+# Create automation > Create new automation > three-dot menu > Edit in YAML,
+# then paste ONE block (from "alias:" down to the next "---") and save.
+
+# 1. Clock: sends the time to every unit at the start of each minute.
+alias: Intercom clock
+triggers:
+  - trigger: time_pattern
+    minutes: "/1"
+  - trigger: homeassistant
+    event: start
+actions:
+  - action: mqtt.publish
+    data:
+      topic: intercom/time
+      payload: "{{ now().timestamp() | int }}"
+      retain: true
+mode: single
+
+---
+
+# 2. Office temperature. Change sensor.office_temperature to your sensor's
+#    entity ID (find it under Settings > Devices & services > Entities).
+alias: Intercom office temperature
+triggers:
+  - trigger: state
+    entity_id: sensor.office_temperature
+  - trigger: homeassistant
+    event: start
+actions:
+  - action: mqtt.publish
+    data:
+      topic: intercom/office/temperature
+      payload: "{{ states('sensor.office_temperature') }}"
+      retain: true
+mode: single
+
+---
+
+# 3. Lounge temperature, from the ALPSTUGA air quality monitor.
+#    (Already added to Home Assistant.)
+alias: Intercom lounge temperature
+triggers:
+  - trigger: state
+    entity_id: sensor.alpstuga_air_quality_monitor_temperature
+  - trigger: homeassistant
+    event: start
+actions:
+  - action: mqtt.publish
+    data:
+      topic: intercom/lounge/temperature
+      payload: "{{ states('sensor.alpstuga_air_quality_monitor_temperature') }}"
+      retain: true
+mode: single
+
+# For the bedroom unit, copy block 3 and change "lounge" to "bedroom"
+# (three places).
