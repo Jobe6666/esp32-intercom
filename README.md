@@ -172,3 +172,8 @@ copy an `[env:...]` block in `platformio.ini` and give it a new `UNIT_ID`.
   in `config.h`.
 - **Unit never appears in Home Assistant:** check the MQTT login in `secrets.h`
   and watch the log with `pio device monitor`.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). The firmware, case designs and tools are free to
+use, change and share, as long as the copyright notice stays with them.
